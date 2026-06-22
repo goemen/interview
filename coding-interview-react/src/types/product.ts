@@ -24,8 +24,9 @@ export interface ProductFilters {
   category?: string;
   minPrice?: number;
   maxPrice?: number;
+  minRating?: number;
   inStock?: boolean;
-  sortBy?: 'price' | 'name' | 'rating';
+  sortBy?: 'price' | 'name' | 'rating' | 'category';
   order?: 'asc' | 'desc';
   page?: number;
   limit?: number;

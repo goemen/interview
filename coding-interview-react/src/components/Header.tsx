@@ -1,6 +1,9 @@
+import { useCart } from "../contexts/CartContext";
+
 export function Header() {
     // TODO: Replace this with actual cart item count from state or context
-  const cartItemCount = 1;
+  // const cartItemCount = 1;
+  const cart = useCart()
 
   return (
     <header style={{
@@ -61,7 +64,7 @@ export function Header() {
           <span>Cart</span>
           
           {/* Cart badge - TODO: Update this to show actual cart count */}
-          {cartItemCount > 0 && (
+          {cart.getCartItemCount() > 0 && (
             <span
               style={{
                 position: 'absolute',
@@ -80,7 +83,7 @@ export function Header() {
                 border: '2px solid #2c3e50',
               }}
             >
-              {cartItemCount > 99 ? '99+' : cartItemCount}
+              {cart.getCartItemCount() > 99 ? '99+' : cart.getCartItemCount()}
             </span>
           )}
         </button>
